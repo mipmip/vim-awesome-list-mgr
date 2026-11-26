@@ -1,0 +1,50 @@
+schema: spec-driven
+
+context: |
+  Neovim >= 0.10 plugin in pure Lua, no runtime plugin dependencies.
+  BRIEFING.md is the design; read it before proposing.
+  Every change links its epic bean (vim-awesome-list-mgr-xxxx) in proposal.md.
+  Tests: mini.test, unit in tests/unit, e2e in tests/e2e, no network.
+  Gate: nix flake check with coverage >= 70% overall, >= 80% lua/awesome/core/.
+  No comments in code. Commits by Pim Snel only, no AI attribution.
+
+rules:
+  proposal:
+    - Link the epic bean file under .beans/
+    - State what is out of scope
+  specs:
+    - Every requirement has at least one scenario a test can prove
+  tasks:
+    - Each behaviour task names the unit or e2e test that proves it
+    - Last task group is verification - scripts/test.sh --coverage and the coverage gate pass
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
