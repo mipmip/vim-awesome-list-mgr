@@ -8,6 +8,7 @@ T["child clones a list asynchronously and reports status"] = function()
   fixtures.make_list_remote(env, "awesome-nix")
   local child = MiniTest.new_child_neovim()
   local saved = fixtures.start_child(child, env, {})
+  MiniTest.expect.equality(child.lua_get([[require("awesome.core.jobs").wait_all(30000)]]), true)
   child.lua([[
     _G.done = nil
     local resolved = require("awesome").resolve("gh:mipmip/awesome-nix")

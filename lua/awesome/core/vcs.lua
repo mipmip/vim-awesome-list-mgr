@@ -112,6 +112,13 @@ function M.status(path)
 end
 
 function M.clone(resolved, cb)
+  if M.is_cloned(resolved.path) then
+    local res = { code = 0, skipped = true }
+    if cb then
+      cb(nil, res)
+    end
+    return res
+  end
   vim.fn.mkdir(vim.fn.fnamemodify(resolved.path, ":h"), "p")
   local cmd
   if resolved.vcs == "jj" then

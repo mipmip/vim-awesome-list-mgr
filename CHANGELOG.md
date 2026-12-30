@@ -32,3 +32,13 @@ All notable changes to this project are documented here. The format follows
   push, each sync or async via callback.
 - Internal: awesome README parser (`lua/awesome/core/parser.lua`) producing
   sections and entries with 1-based line numbers.
+- Index cache (`lua/awesome/core/index.lua`) at
+  `stdpath("cache")/awesome/index.json`, written atomically and version-checked;
+  a corrupt or old-version index is rebuilt. `core/fuzzy.lua` ranks flat index
+  items with `vim.fn.matchfuzzypos`.
+- Refresh pipeline (`lua/awesome/core/refresh.lua`), fully async through the
+  job queue: pull registry, discovery, clone missing lists (when `auto_clone`),
+  pull clean clones, parse READMEs, write the index, then fire `User
+  AwesomeIndexUpdated`. `require("awesome").refresh(cb?)`,
+  `:Awesome refresh`, `require("awesome").index()`, and an hourly timer that
+  refreshes when the index is older than `refresh_interval`.

@@ -1,5 +1,7 @@
 local config = require("awesome.core.config")
 local discovery = require("awesome.core.discovery")
+local index = require("awesome.core.index")
+local refresh = require("awesome.core.refresh")
 local hip = require("awesome.core.hip")
 local registry = require("awesome.core.registry")
 local command = require("awesome.command")
@@ -56,6 +58,18 @@ function M.discover()
   return result
 end
 
+function M.index()
+  return index.load()
+end
+
+function M.refresh(cb)
+  refresh.refresh(M, cb)
+end
+
+function M.refresh_if_stale()
+  return refresh.refresh_if_stale(M)
+end
+
 function M.reload()
   M._hip = nil
   M._registry = nil
@@ -75,7 +89,16 @@ function M.init()
       util.notify("the side panel is not built yet (milestone 04)", vim.log.levels.WARN)
     end,
   })
+  command.register("refresh", {
+    run = function()
+      M.refresh()
+    end,
+  })
   command.setup_user_command()
+  refresh.start_timer(M)
+  vim.schedule(function()
+    pcall(refresh.refresh_if_stale, M)
+  end)
 end
 
 return M
