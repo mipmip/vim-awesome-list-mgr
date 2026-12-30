@@ -1,10 +1,10 @@
 ---
 # vim-awesome-list-mgr-3q6f
 title: Side panel tree
-status: in-progress
+status: completed
 type: epic
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-12-30T18:10:00Z
+updated_at: 2026-12-30T18:30:00Z
 parent: vim-awesome-list-mgr-1p2v
 ---
 
