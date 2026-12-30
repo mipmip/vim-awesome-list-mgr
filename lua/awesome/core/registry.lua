@@ -134,35 +134,14 @@ function M.merge(explicit, discovered, exclude)
   return out
 end
 
-local function git(args, cwd)
-  local cmd = "git -C "
-    .. vim.fn.shellescape(cwd)
-    .. " -c user.email=awesome@localhost -c user.name=awesome "
-    .. args
-  local out = vim.fn.system(cmd)
-  if vim.v.shell_error ~= 0 then
-    util.error("git " .. args .. " failed in " .. cwd .. ": " .. vim.trim(out))
-  end
-  return out
-end
-
 function M.ensure_cloned(resolved)
-  local path = resolved.path
-  if vim.fn.isdirectory(path .. "/.git") == 1 then
-    local status = git("status --porcelain", path)
-    if vim.trim(status) == "" then
-      git("pull --ff-only", path)
-    end
-    return path
+  local vcs = require("awesome.core.vcs")
+  if vcs.is_cloned(resolved.path) then
+    vcs.pull(resolved)
+  else
+    vcs.clone(resolved)
   end
-  vim.fn.mkdir(vim.fn.fnamemodify(path, ":h"), "p")
-  local out = vim.fn.system(
-    "git clone " .. vim.fn.shellescape(resolved.url) .. " " .. vim.fn.shellescape(path)
-  )
-  if vim.v.shell_error ~= 0 then
-    util.error("cloning registry failed: " .. vim.trim(out))
-  end
-  return path
+  return resolved.path
 end
 
 function M.load_file(path)

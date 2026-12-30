@@ -26,3 +26,7 @@ All notable changes to this project are documented here. The format follows
   APIs (topic or name-glob rules from the registry), with pagination and
   token auth through `gh` or the hip provider's `auth.env`.
   `require("awesome").discover()` returns the merged list.
+- Async job queue (`lua/awesome/core/jobs.lua`, bounded concurrency) and
+  VCS operations (`lua/awesome/core/vcs.lua`): clone (git or colocated jj),
+  pull only when clean, status (not_cloned/clean/dirty/ahead), commit and
+  push, each sync or async via callback.

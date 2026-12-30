@@ -1,10 +1,11 @@
 ---
 # vim-awesome-list-mgr-5llk
 title: Async VCS and job queue
-status: todo
+status: in-progress
 type: epic
+priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T14:05:48Z
 parent: vim-awesome-list-mgr-45lw
 ---
 
