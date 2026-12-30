@@ -1,0 +1,89 @@
+*awesome.txt*   awesome.nvim: manage awesome-list repositories from Neovim
+
+Author:  Pim Snel
+License: MIT
+
+==============================================================================
+INTRODUCTION                                                *awesome* *awesome.nvim*
+
+awesome.nvim manages all your awesome-list repositories from one place: a
+side panel (list > section > entry), fuzzy search over every list, quick
+switch to a list in its own tab, automatic cloning at the location hip
+assigns, and editing, linting, link checking and commit/push from the panel.
+
+Requires Neovim >= 0.10, git, optionally jj, curl, and a hip config at
+~/.config/hip/config.yaml.
+
+==============================================================================
+SETUP                                                          *awesome-setup*
+
+Call once at startup: >
+
+  require("awesome").setup({
+    registry = "gh:mipmip/awesome-registry",
+    registry_file = "registry.yaml",
+    refresh_interval = "24h",
+    auto_clone = true,
+    max_jobs = 4,
+    clone_url_template = nil,
+    panel = { side = "left", width = 40 },
+    link_check = { timeout = 10, concurrency = 8 },
+    lint = { disable = {} },
+  })
+<
+registry                  Registry repo as "<short>:<owner>/<repo>".
+registry_file             Config file inside the registry repo.
+refresh_interval          Index refresh cadence: "30m", "6h", "1d".
+auto_clone                Clone missing lists on refresh.
+max_jobs                  Concurrent clone/pull jobs (1-32).
+clone_url_template        Override for the clone URL (test hook).
+panel.side                "left" or "right".
+panel.width               Panel width in columns (10-200).
+link_check.timeout        Per-request timeout in seconds.
+link_check.concurrency    Concurrent link checks.
+lint.disable              List of lint rule ids to disable.
+
+Unknown or wrongly typed options raise an error naming the key.
+
+==============================================================================
+COMMANDS                                                    *awesome-commands*
+
+:Awesome                      Toggle the side panel. Same as `:Awesome panel`.
+:Awesome panel                Open the side panel.
+:Awesome search [query]      Fuzzy search over all lists, sections, entries.
+:Awesome switch <id>          Open a list in its own tab and `:tcd` into it.
+:Awesome refresh              Rebuild the index now.
+:Awesome lint                 Lint the current list into the quickfix list.
+:Awesome links                Check links of the current list.
+:Awesome status               Repo status of the current list.
+:Awesome commit               Commit the current list (prompts for a message).
+:Awesome push                Push the current list.
+
+With no argument, `:Awesome` lists the subcommands.
+
+==============================================================================
+PANEL KEYMAPS                                            *awesome-panel-keys*
+
+<CR>   list: switch to it; section/entry: switch and jump to the line
+o      expand/collapse node
+/      open search
+a      add an entry under the current section
+e      edit the entry at the cursor
+d      delete the entry at the cursor (asks first)
+m      move the entry to another section
+s      sort the current section alphabetically
+L      lint the current list
+K      check links of the current list
+c      commit the current list
+p      push the current list
+R      refresh the index
+?      help
+q      close the panel
+
+==============================================================================
+HEALTH                                                        *awesome-health*
+
+`:checkhealth awesome` reports the Neovim version, whether git, jj and
+curl are on PATH, and whether a hip config was found.
+
+ vim:tw=78:ts=8:ft=help:norl:

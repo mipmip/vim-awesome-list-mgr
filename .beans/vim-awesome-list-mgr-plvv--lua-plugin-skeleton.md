@@ -1,10 +1,11 @@
 ---
 # vim-awesome-list-mgr-plvv
 title: Lua plugin skeleton
-status: todo
+status: in-progress
 type: epic
+priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T13:13:40Z
 parent: vim-awesome-list-mgr-i56v
 ---
 
