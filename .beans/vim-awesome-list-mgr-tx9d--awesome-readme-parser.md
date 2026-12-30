@@ -1,12 +1,13 @@
 ---
 # vim-awesome-list-mgr-tx9d
 title: Awesome README parser
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-12-30T14:11:20Z
+updated_at: 2026-12-30T18:00:00Z
 parent: vim-awesome-list-mgr-45lw
+openspec-link: openspec/changes/archive/2026-12-30-readme-parser
 ---
 
 ## Goal
