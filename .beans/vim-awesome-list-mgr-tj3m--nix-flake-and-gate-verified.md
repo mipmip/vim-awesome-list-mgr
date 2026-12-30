@@ -1,12 +1,13 @@
 ---
 # vim-awesome-list-mgr-tj3m
 title: Nix flake and gate verified
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-12-30T13:49:20Z
+updated_at: 2026-12-30T15:30:00Z
 parent: vim-awesome-list-mgr-i56v
+openspec-link: openspec/changes/archive/2026-12-30-nix-gate-verified
 blocked_by:
     - vim-awesome-list-mgr-fdr0
 ---
