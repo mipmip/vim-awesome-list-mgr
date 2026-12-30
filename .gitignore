@@ -4,3 +4,4 @@ result
 result-*
 luacov.stats.out
 luacov.report.out
+*.log
