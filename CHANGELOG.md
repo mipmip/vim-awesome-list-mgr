@@ -22,3 +22,7 @@ All notable changes to this project are documented here. The format follows
   cloned and pulled at its hip path and its `registry.yaml` validated
   (lists, discovery, exclude). `require("awesome").registry()` returns
   the merged list. Template in `examples/awesome-registry/`.
+- Discovery of awesome lists via the GitHub, Codeberg/Forgejo and GitLab
+  APIs (topic or name-glob rules from the registry), with pagination and
+  token auth through `gh` or the hip provider's `auth.env`.
+  `require("awesome").discover()` returns the merged list.

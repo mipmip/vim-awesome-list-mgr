@@ -1,4 +1,5 @@
 local config = require("awesome.core.config")
+local discovery = require("awesome.core.discovery")
 local hip = require("awesome.core.hip")
 local registry = require("awesome.core.registry")
 local command = require("awesome.command")
@@ -42,6 +43,17 @@ function M.registry()
     }
   end
   return M._registry
+end
+
+function M.discover()
+  local reg = M.registry()
+  local result = discovery.discover(reg.discovery, M.hip())
+  for _, err in ipairs(result.errors) do
+    util.notify("discovery failed: " .. err, vim.log.levels.WARN)
+  end
+  result.lists = registry.merge(reg.lists, result.lists, reg.exclude)
+  result.partial = #result.errors > 0
+  return result
 end
 
 function M.reload()
