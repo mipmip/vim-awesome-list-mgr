@@ -5,6 +5,9 @@ local util = require("awesome.util")
 local M = {}
 
 local function token_github(provider)
+  if http.transport then
+    return nil
+  end
   if vim.fn.executable("gh") == 1 then
     local ok, out = pcall(vim.fn.system, { "gh", "auth", "token" })
     if ok and vim.v.shell_error == 0 and vim.trim(out) ~= "" then

@@ -182,4 +182,19 @@ T["parses hip's example config end to end"] = function()
   MiniTest.expect.equality(r.path, os.getenv("HOME") .. "/gh.mipmip/awesome-nix")
 end
 
+T["hip YAML directive, indentless lists and unrelated providers preserve SSH"] = function()
+  local cfg = hip.normalize(yaml.parse([[
+%YAML 1.1
+---
+base_dir: /demo
+providers:
+- short: gh
+  type: github
+  web_url: https://github.com
+  clone_protocol: ssh
+- short: tg
+  type: tangled
+]]))
+  MiniTest.expect.equality(hip.resolve(cfg, "gh:owner/x").url, "git@github.com:owner/x.git")
+end
 return T

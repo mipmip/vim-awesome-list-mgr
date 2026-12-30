@@ -4,14 +4,7 @@ local util = require("awesome.util")
 local M = {}
 
 local function base_env()
-  local env = {}
-  if not os.getenv("JJ_USER") then
-    env.JJ_USER = "awesome"
-  end
-  if not os.getenv("JJ_EMAIL") then
-    env.JJ_EMAIL = "awesome@localhost"
-  end
-  return env
+  return { GIT_TERMINAL_PROMPT = "0", GIT_ASKPASS = "false", SSH_ASKPASS_REQUIRE = "never" }
 end
 
 local function run_sync(cmd, cwd)
@@ -32,6 +25,7 @@ local function run_seq(cmds, cwd, cb)
     if cb then
       jobs.run(cmd, {
         cwd = cwd,
+        env = base_env(),
         on_done = function()
           next_cmd()
         end,
@@ -168,7 +162,7 @@ function M.commit(path, msg, cb)
   if vcs == "jj" then
     cmd = { "jj", "commit", "-m", msg }
   else
-    cmd = { "sh", "-c", "git add -A && git commit -m " .. vim.fn.shellescape(msg) }
+    cmd = { "git", "commit", "-am", msg }
   end
   local res = run_seq({ cmd }, path, cb)
   if cb or res.code == 0 then
@@ -180,7 +174,7 @@ end
 function M.default_branch(path)
   local res = run_sync({ "git", "symbolic-ref", "--short", "refs/remotes/origin/HEAD" }, path)
   if res.code == 0 and vim.trim(res.stdout or "") ~= "" then
-    return vim.trim(res.stdout)
+    return (vim.trim(res.stdout):gsub("^origin/", ""))
   end
   return "main"
 end

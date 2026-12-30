@@ -69,4 +69,29 @@ function M.lint(list, file, lines, config)
   end
   M.quickfix("Lint " .. list.title, items)
 end
+local vcs = require("awesome.core.vcs")
+function M.status(list)
+  util.notify(list.title .. " " .. vcs.status(list.path))
+end
+local function finished(err)
+  if err then
+    util.notify(vim.trim(err.stderr or "Operation failed"), vim.log.levels.ERROR)
+  else
+    util.notify("Repository updated")
+  end
+  require("awesome.panel").render()
+end
+function M.commit(list, file)
+  if vim.fn.getbufvar(file, "&modified") == 1 then
+    return util.notify("Save the README first")
+  end
+  vim.ui.input({ prompt = "Commit message: " }, function(msg)
+    if msg and msg:match("%S") then
+      vcs.commit(list.path, msg, finished)
+    end
+  end)
+end
+function M.push(list)
+  vcs.push(list.path, finished)
+end
 return M

@@ -107,7 +107,7 @@ function M.parse(text)
   local lines = {}
   for line in (text .. "\n"):gmatch("(.-)\n") do
     local stripped = strip_comment(line):match("^%s*(.-)%s*$")
-    if stripped ~= "" then
+    if stripped ~= "" and stripped ~= "---" and not stripped:match("^%%YAML%s") then
       table.insert(lines, { indent = indent_of(line), text = stripped, raw = line })
     end
   end
@@ -175,7 +175,10 @@ function M.parse(text)
       pos = pos + 1
       if value == "" then
         local next_l = peek()
-        if next_l and next_l.indent > indent then
+        if
+          next_l
+          and (next_l.indent > indent or (next_l.indent == indent and next_l.text:match("^%- ")))
+        then
           out[key] = parse_block(next_l.indent)
         else
           out[key] = nil

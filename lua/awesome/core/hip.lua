@@ -107,11 +107,13 @@ function M.normalize(cfg)
     if type(p.type) ~= "string" then
       util.error("hip config: provider '" .. p.short .. "' is missing 'type'")
     end
-    if type(p.web_url) ~= "string" then
-      util.error("hip config: provider '" .. p.short .. "' is missing 'web_url'")
+    if p.type ~= "tangled" or p.web_url then
+      if type(p.web_url) ~= "string" then
+        util.error("hip config: provider '" .. p.short .. "' is missing 'web_url'")
+      end
+      p.host = host_of(p.web_url)
+      p.clone_protocol = p.clone_protocol or "https"
     end
-    p.host = host_of(p.web_url)
-    p.clone_protocol = p.clone_protocol or "https"
   end
   return cfg
 end
@@ -119,6 +121,9 @@ end
 function M.provider_for(cfg, short)
   for _, p in ipairs(cfg.providers) do
     if p.short == short then
+      if not p.host then
+        util.error("missing web_url for " .. short)
+      end
       return p
     end
   end

@@ -1,0 +1,2 @@
+- [x] show repository status and commit and push selected lists using Git or jj.
+- [x] Verify with tests and nix flake check

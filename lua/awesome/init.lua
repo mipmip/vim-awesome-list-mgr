@@ -120,6 +120,13 @@ function M.init()
       require("awesome.actions").run("lint", panel.current())
     end,
   })
+  for _, action in ipairs({ "status", "commit", "push" }) do
+    command.register(action, {
+      run = function()
+        require("awesome.actions").run(action, panel.current())
+      end,
+    })
+  end
   command.register("links", {
     run = function()
       require("awesome.actions").run("links", panel.current())

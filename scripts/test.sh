@@ -10,6 +10,7 @@ if [[ "${1:-}" == "--coverage" ]]; then
 fi
 
 export GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=false SSH_ASKPASS_REQUIRE=never
+export JJ_USER=Test JJ_EMAIL=test@example.com
 shopt -s nullglob
 files=(tests/unit/test_*.lua tests/e2e/test_*.lua)
 if ((${#files[@]} == 0)); then

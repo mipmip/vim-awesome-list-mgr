@@ -33,4 +33,37 @@ T["child clones a list asynchronously and reports status"] = function()
   env.cleanup()
 end
 
+for _, vcs in ipairs({ "git", "jj" }) do
+  T[vcs .. " panel commit and push"] = function()
+    local env = fixtures.make_env()
+    fixtures.make_registry(env)
+    local bare = fixtures.make_list_remote(env, "awesome-nix")
+    vim.fn.writefile({ "clone_vcs: " .. vcs }, env.hip_config, "a")
+    local child = MiniTest.new_child_neovim()
+    local saved = fixtures.start_child(child, env, {})
+    local function wait()
+      MiniTest.expect.equality(
+        child.lua_get([[require("awesome.core.jobs").wait_all(15000)]]),
+        true
+      )
+    end
+    wait()
+    child.cmd("Awesome switch gh:mipmip/awesome-nix")
+    child.api.nvim_buf_set_lines(0, 0, 1, false, { "# Updated" })
+    child.cmd("write")
+    child.cmd("tabprevious")
+    child.cmd("Awesome")
+    child.lua([[vim.ui.input=function(opts,cb) cb("Panel update") end]])
+    child.type_keys("c")
+    wait()
+    child.type_keys("p")
+    wait()
+    MiniTest.expect.equality(
+      vim.trim(vim.fn.system({ "git", "-C", bare, "log", "main", "-1", "--format=%s" })),
+      "Panel update"
+    )
+    fixtures.stop_child(child, saved)
+    env.cleanup()
+  end
+end
 return T

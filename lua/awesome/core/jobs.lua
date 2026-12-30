@@ -49,6 +49,7 @@ function M.run(cmd, opts)
   local job = {
     id = next_id,
     cmd = cmd,
+    env = opts.env,
     cwd = opts.cwd,
     on_done = opts.on_done,
     on_err = opts.on_err,

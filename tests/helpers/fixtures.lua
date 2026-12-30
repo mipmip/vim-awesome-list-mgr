@@ -148,6 +148,8 @@ function M.start_child(child, env, setup_opts)
     XDG_STATE_HOME = env.xdg .. "/state",
     XDG_CACHE_HOME = env.xdg .. "/cache",
     GIT_CONFIG_NOSYSTEM = "1",
+    JJ_USER = "Test",
+    JJ_EMAIL = "test@example.com",
     GIT_AUTHOR_NAME = "Test",
     GIT_AUTHOR_EMAIL = "test@example.com",
     GIT_COMMITTER_NAME = "Test",

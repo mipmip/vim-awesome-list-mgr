@@ -98,10 +98,6 @@ function M.render()
   vim.api.nvim_win_set_cursor(M._win, { lnum, 0 })
 end
 
-local function not_available(key)
-  util.notify(key .. " is not available yet", vim.log.levels.WARN)
-end
-
 local function toggle_expand()
   local node = current_line()
   if not node or not node.has_children then
@@ -199,7 +195,7 @@ local function setup_keymaps(buf)
   end, { buffer = buf })
   for _, key in ipairs({ "c", "p" }) do
     map("n", key, function()
-      not_available(key)
+      require("awesome.actions").run(key == "c" and "commit" or "push", current_line())
     end, { buffer = buf })
   end
 end
@@ -290,6 +286,14 @@ function M.setup_autocmds()
           vim.api.nvim_exec_autocmds("User", { pattern = "AwesomeIndexUpdated" })
           return
         end
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd({ "FocusGained", "WinEnter" }, {
+    group = M._autocmds,
+    callback = function()
+      if M.current() then
+        M.render()
       end
     end,
   })

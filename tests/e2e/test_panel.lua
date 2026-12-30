@@ -133,7 +133,7 @@ T["empty index shows a hint"] = function()
   env.cleanup()
 end
 
-T["unbuilt action notifies not available yet"] = function()
+T["status reports clean list"] = function()
   local env = make_env()
   local child, saved = start_indexed_child(env)
   child.lua([[
@@ -143,9 +143,9 @@ T["unbuilt action notifies not available yet"] = function()
     end
   ]])
   child.cmd("Awesome")
-  child.type_keys("p")
+  child.cmd("Awesome status")
   local joined = table.concat(child.lua_get([[_G.n]]), "\n")
-  MiniTest.expect.equality(joined:match("not available yet") ~= nil, true)
+  MiniTest.expect.equality(joined:match("clean") ~= nil, true)
   MiniTest.expect.equality(child.lua_get([[require("awesome.panel").is_open()]]), true)
   fixtures.stop_child(child, saved)
   env.cleanup()

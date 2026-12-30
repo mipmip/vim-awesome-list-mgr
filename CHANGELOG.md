@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Inspect status, commit tracked changes and push Git or jj lists. Background Git commands disable authentication prompts.
 - Run configurable Markdown checks with L or `:Awesome lint`.
 - Check links with K or `:Awesome links`. Broken links appear in quickfix.
 - Move entries with m and sort sections with s. Nested bullets stay with their parent.
