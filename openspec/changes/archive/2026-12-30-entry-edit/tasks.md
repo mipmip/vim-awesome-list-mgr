@@ -1,0 +1,2 @@
+- [x] add entries alphabetically, edit and confirm deletion from the panel, rejecting invalid names and URLs.
+- [x] Verify with tests and nix flake check

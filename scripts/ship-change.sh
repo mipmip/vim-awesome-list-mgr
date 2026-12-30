@@ -37,6 +37,7 @@ jj commit -m "${SUBJECT}"
 
 echo "==> [5/5] push main"
 jj bookmark set main -r @-
+export GIT_TERMINAL_PROMPT=0 SSH_ASKPASS_REQUIRE=never
 jj git push --bookmark main
 
 echo "==> shipped ${CHANGE}"

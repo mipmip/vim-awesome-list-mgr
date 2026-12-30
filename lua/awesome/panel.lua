@@ -180,7 +180,12 @@ local function setup_keymaps(buf)
   map("n", "/", function()
     require("awesome.picker").open()
   end, { buffer = buf, desc = "awesome: search" })
-  for _, key in ipairs({ "a", "e", "d", "m", "s", "L", "K", "c", "p" }) do
+  for _, key in ipairs({ "a", "e", "d" }) do
+    map("n", key, function()
+      require("awesome.form").run(key, current_line())
+    end, { buffer = buf })
+  end
+  for _, key in ipairs({ "m", "s", "L", "K", "c", "p" }) do
     map("n", key, function()
       not_available(key)
     end, { buffer = buf })
@@ -260,6 +265,20 @@ function M.setup_autocmds()
       vim.schedule(function()
         M.render()
       end)
+    end,
+  })
+  vim.api.nvim_create_autocmd("BufWritePost", {
+    group = M._autocmds,
+    callback = function(ev)
+      local idx = index.load()
+      for _, list in ipairs(idx and idx.lists or {}) do
+        if vim.api.nvim_buf_get_name(ev.buf) == list.path .. "/" .. list.readme then
+          index.reindex_list(idx, require("awesome").resolve(list.id), list.title, list.readme)
+          index.save(idx)
+          vim.api.nvim_exec_autocmds("User", { pattern = "AwesomeIndexUpdated" })
+          return
+        end
+      end
     end,
   })
   vim.api.nvim_create_autocmd("TabEnter", {

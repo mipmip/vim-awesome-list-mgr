@@ -1,7 +1,7 @@
 ---
 # vim-awesome-list-mgr-fbxg
 title: Entry add, edit and delete
-status: todo
+status: in-progress
 type: epic
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z

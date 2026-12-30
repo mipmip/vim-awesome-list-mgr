@@ -143,7 +143,7 @@ T["unbuilt action notifies not available yet"] = function()
     end
   ]])
   child.cmd("Awesome")
-  child.type_keys("a")
+  child.type_keys("p")
   local joined = table.concat(child.lua_get([[_G.n]]), "\n")
   MiniTest.expect.equality(joined:match("not available yet") ~= nil, true)
   MiniTest.expect.equality(child.lua_get([[require("awesome.panel").is_open()]]), true)

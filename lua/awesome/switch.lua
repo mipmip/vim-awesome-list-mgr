@@ -4,8 +4,12 @@ local util = require("awesome.util")
 local M = {}
 
 local function open_readme(resolved, line)
-  local file = resolved.path .. "/README.md"
-  vim.cmd("edit " .. vim.fn.fnameescape(file))
+  local index = require("awesome.core.index")
+  local list = index.find_list(index.load() or {}, resolved.id)
+  local file = resolved.path .. "/" .. (list and list.readme or "README.md")
+  if vim.api.nvim_buf_get_name(0) ~= file then
+    vim.cmd("edit " .. vim.fn.fnameescape(file))
+  end
   if line then
     vim.api.nvim_win_set_cursor(0, { line, 0 })
   end
