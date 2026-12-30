@@ -30,6 +30,10 @@ end
 function M.run(args)
   local sub = args and args:match("^(%S+)") or nil
   if not sub then
+    if M.default then
+      M.default()
+      return
+    end
     local list = table.concat(names(), ", ")
     util.notify("subcommands: " .. list)
     return

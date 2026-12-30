@@ -36,6 +36,13 @@ All notable changes to this project are documented here. The format follows
   `stdpath("cache")/awesome/index.json`, written atomically and version-checked;
   a corrupt or old-version index is rebuilt. `core/fuzzy.lua` ranks flat index
   items with `vim.fn.matchfuzzypos`.
+- Side panel (`:Awesome` or `:Awesome panel` toggles a scratch split on
+  `panel.side`/`panel.width`) rendering the index as a list > section > entry
+  tree with status markers, expand/collapse (`o`), help (`?`), refresh
+  (`R`), close (`q`), re-render on `User AwesomeIndexUpdated` keeping cursor
+  and expanded state, and follow-the-active-list on `TabEnter`. Keymaps for
+  later milestones answer "not available yet". Highlight groups
+  `AwesomePanelList`/`Section`/`Entry` with default links.
 - Refresh pipeline (`lua/awesome/core/refresh.lua`), fully async through the
   job queue: pull registry, discovery, clone missing lists (when `auto_clone`),
   pull clean clones, parse READMEs, write the index, then fire `User

@@ -84,9 +84,10 @@ function M.init()
   if M.config == nil then
     M.config = config.setup({})
   end
+  local panel = require("awesome.panel")
   command.register("panel", {
     run = function()
-      util.notify("the side panel is not built yet (milestone 04)", vim.log.levels.WARN)
+      panel.toggle()
     end,
   })
   command.register("refresh", {
@@ -94,6 +95,10 @@ function M.init()
       M.refresh()
     end,
   })
+  command.default = function()
+    panel.toggle()
+  end
+  panel.setup_autocmds()
   command.setup_user_command()
   refresh.start_timer(M)
   vim.schedule(function()
