@@ -44,4 +44,29 @@ T["case insensitive"] = function()
   MiniTest.expect.equality(out[1], "nixfmt")
 end
 
+T["rank_pos returns matched positions"] = function()
+  local out = fuzzy.rank_pos("nix", { "nixfmt", "vim" }, function(x)
+    return x
+  end, 10)
+  MiniTest.expect.equality(#out, 1)
+  MiniTest.expect.equality(out[1].item, "nixfmt")
+  MiniTest.expect.equality(out[1].positions, { 0, 1, 2 })
+end
+
+T["20k items rank under 50 ms"] = function()
+  local items = {}
+  for i = 1, 20000 do
+    table.insert(items, "list / section / entry number " .. i .. " with some description text")
+  end
+  local t0 = vim.uv.hrtime()
+  local out = fuzzy.rank("entry number 199", items, function(x)
+    return x
+  end, 100)
+  local ms = (vim.uv.hrtime() - t0) / 1e6
+  MiniTest.expect.equality(#out > 0, true)
+  if vim.env.AWESOME_COVERAGE ~= "1" then
+    MiniTest.expect.equality(ms < 50, true)
+  end
+end
+
 return T

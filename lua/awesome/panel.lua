@@ -186,7 +186,10 @@ local function setup_keymaps(buf)
   map("n", "R", function()
     require("awesome").refresh()
   end, { buffer = buf, desc = "awesome: refresh index" })
-  for _, key in ipairs({ "/", "a", "e", "d", "m", "s", "L", "K", "c", "p" }) do
+  map("n", "/", function()
+    require("awesome.picker").open()
+  end, { buffer = buf, desc = "awesome: search" })
+  for _, key in ipairs({ "a", "e", "d", "m", "s", "L", "K", "c", "p" }) do
     map("n", key, function()
       not_available(key)
     end, { buffer = buf })

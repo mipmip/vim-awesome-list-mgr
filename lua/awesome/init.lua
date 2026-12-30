@@ -90,6 +90,11 @@ function M.init()
       panel.toggle()
     end,
   })
+  command.register("search", {
+    run = function(args)
+      require("awesome.picker").open(args and args:match("^%s*(.*)$") or "")
+    end,
+  })
   command.register("refresh", {
     run = function()
       M.refresh()

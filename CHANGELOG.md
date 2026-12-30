@@ -36,6 +36,11 @@ All notable changes to this project are documented here. The format follows
   `stdpath("cache")/awesome/index.json`, written atomically and version-checked;
   a corrupt or old-version index is rebuilt. `core/fuzzy.lua` ranks flat index
   items with `vim.fn.matchfuzzypos`.
+- Fuzzy search picker (`:Awesome search [query]`, `/` in the panel): floating
+  prompt + ranked results over every list, section and entry with matched-char
+  highlighting (`AwesomePickerMatch`), `<C-n>`/`<C-p>`/arrows to move, `<CR>` to
+  select, `<Esc>` to close; `core/fuzzy.rank_pos` ranks in one batched
+  `matchfuzzypos` call.
 - Side panel (`:Awesome` or `:Awesome panel` toggles a scratch split on
   `panel.side`/`panel.width`) rendering the index as a list > section > entry
   tree with status markers, expand/collapse (`o`), help (`?`), refresh

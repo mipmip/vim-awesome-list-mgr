@@ -49,7 +49,7 @@ Unknown or wrongly typed options raise an error naming the key.
 COMMANDS                                                    *awesome-commands*
 
 :Awesome                      Toggle the side panel. Same as `:Awesome panel`.
-:Awesome panel                Open the side panel.
+:Awesome panel                Toggle the side panel.
 :Awesome search [query]      Fuzzy search over all lists, sections, entries.
 :Awesome switch <id>          Open a list in its own tab and `:tcd` into it.
 :Awesome refresh              Rebuild the index now.
@@ -59,7 +59,7 @@ COMMANDS                                                    *awesome-commands*
 :Awesome commit               Commit the current list (prompts for a message).
 :Awesome push                Push the current list.
 
-With no argument, `:Awesome` lists the subcommands.
+With no argument, `:Awesome` toggles the side panel.
 
 ==============================================================================
 PANEL KEYMAPS                                            *awesome-panel-keys*
