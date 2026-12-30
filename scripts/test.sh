@@ -11,6 +11,11 @@ fi
 
 export GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=false SSH_ASKPASS_REQUIRE=never
 export JJ_USER=Test JJ_EMAIL=test@example.com
+export GIT_AUTHOR_NAME=Test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=Test GIT_COMMITTER_EMAIL=test@example.com
+test_home="$(mktemp -d)"
+export HOME="$test_home"
+trap 'rm -rf -- "$test_home"' EXIT
+unset XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME
 shopt -s nullglob
 files=(tests/unit/test_*.lua tests/e2e/test_*.lua)
 if ((${#files[@]} == 0)); then

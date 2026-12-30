@@ -156,10 +156,11 @@ function M.start_child(child, env, setup_opts)
     GIT_COMMITTER_EMAIL = "test@example.com",
   }
   for k, v in pairs(vars) do
-    saved[k] = vim.env[k]
+    saved[k] = vim.env[k] or false
     vim.env[k] = v
   end
-  child.restart({ "-u", "tests/minimal_init.lua" })
+  child.restart({ "--noplugin", "-u", "tests/minimal_init.lua" })
+  child.lua([[require("awesome.core.http").transport=require("helpers.fixtures").canned({})]])
   local opts = vim.tbl_deep_extend("force", {
     registry = "gh:mipmip/awesome-registry",
     clone_url_template = "file://" .. env.remotes .. "/{repo}.git",
@@ -172,7 +173,7 @@ end
 function M.stop_child(child, saved)
   child.stop()
   for k, v in pairs(saved or {}) do
-    vim.env[k] = v
+    vim.env[k] = v or nil
   end
 end
 

@@ -1,0 +1,2 @@
+- [x] support seven complete offline user journeys in isolated homes.
+- [x] Verify with tests and nix flake check

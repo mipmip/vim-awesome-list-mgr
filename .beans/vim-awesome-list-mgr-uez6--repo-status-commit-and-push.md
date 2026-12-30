@@ -1,7 +1,8 @@
 ---
 # vim-awesome-list-mgr-uez6
 title: Repo status, commit and push
-status: in-progress
+status: completed
+openspec-link: openspec/changes/archive/2026-12-30-repo-actions/proposal.md
 type: epic
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z
