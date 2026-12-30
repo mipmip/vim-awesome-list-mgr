@@ -17,6 +17,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/ok":
             self._send(200)
+        elif path == "/get-only":
+            self._send(405 if self.command == "HEAD" else 200)
         elif path == "/missing":
             self._send(404, b"nope")
         elif path == "/teapot":

@@ -1,0 +1,2 @@
+- [x] check links asynchronously with bounded concurrency, progress and session caching.
+- [x] Verify with tests and nix flake check

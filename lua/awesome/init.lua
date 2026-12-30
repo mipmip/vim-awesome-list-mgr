@@ -115,6 +115,11 @@ function M.init()
       return out
     end,
   })
+  command.register("links", {
+    run = function()
+      require("awesome.actions").run("links", panel.current())
+    end,
+  })
   command.register("refresh", {
     run = function()
       M.refresh()

@@ -52,6 +52,12 @@ local function current_line()
   return M._lines[lnum], lnum
 end
 
+function M.current()
+  if M._win == vim.api.nvim_get_current_win() then
+    return current_line()
+  end
+end
+
 function M.render()
   if not M.is_open() then
     return
@@ -185,7 +191,10 @@ local function setup_keymaps(buf)
       require("awesome.form").run(key, current_line())
     end, { buffer = buf })
   end
-  for _, key in ipairs({ "L", "K", "c", "p" }) do
+  map("n", "K", function()
+    require("awesome.actions").run("links", current_line())
+  end, { buffer = buf })
+  for _, key in ipairs({ "L", "c", "p" }) do
     map("n", key, function()
       not_available(key)
     end, { buffer = buf })

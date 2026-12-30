@@ -83,4 +83,31 @@ function M.get_json(url, opts)
   return decoded, res.headers
 end
 
+function M.probe(method, url, timeout, done)
+  local cmd = {
+    "curl",
+    "-q",
+    "-sSL",
+    "--globoff",
+    "--proto",
+    "=http,https",
+    "--max-time",
+    tostring(timeout),
+    "-o",
+    "/dev/null",
+    "-w",
+    "%{http_code}",
+  }
+  if method == "HEAD" then
+    table.insert(cmd, "-I")
+  end
+  vim.list_extend(cmd, { "--", url })
+  vim.system(
+    cmd,
+    { text = true },
+    vim.schedule_wrap(function(res)
+      done(res.code == 0 and tonumber(res.stdout) or 0)
+    end)
+  )
+end
 return M

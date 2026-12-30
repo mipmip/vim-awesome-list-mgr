@@ -1,7 +1,8 @@
 ---
 # vim-awesome-list-mgr-uk4k
 title: 05 Entry editing
-status: todo
+status: completed
+openspec-link: openspec/changes/archive/2026-12-30-entry-order/proposal.md
 type: milestone
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z

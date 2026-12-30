@@ -1,7 +1,7 @@
 ---
 # vim-awesome-list-mgr-copw
 title: Dead link check
-status: todo
+status: in-progress
 type: epic
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z
