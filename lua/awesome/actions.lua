@@ -59,4 +59,14 @@ function M.links(list, file, lines, config)
     M.quickfix("Links " .. list.title, items)
   end)
 end
+function M.lint(list, file, lines, config)
+  local items = {}
+  for _, issue in ipairs(require("awesome.core.lint").check(lines, config.lint.disable)) do
+    table.insert(
+      items,
+      { filename = file, lnum = issue.line, text = "[" .. issue.id .. "] " .. issue.message }
+    )
+  end
+  M.quickfix("Lint " .. list.title, items)
+end
 return M

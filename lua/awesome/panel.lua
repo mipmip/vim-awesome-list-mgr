@@ -194,7 +194,10 @@ local function setup_keymaps(buf)
   map("n", "K", function()
     require("awesome.actions").run("links", current_line())
   end, { buffer = buf })
-  for _, key in ipairs({ "L", "c", "p" }) do
+  map("n", "L", function()
+    require("awesome.actions").run("lint", current_line())
+  end, { buffer = buf })
+  for _, key in ipairs({ "c", "p" }) do
     map("n", key, function()
       not_available(key)
     end, { buffer = buf })

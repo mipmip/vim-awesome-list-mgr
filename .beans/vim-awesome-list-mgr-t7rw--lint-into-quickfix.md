@@ -1,7 +1,7 @@
 ---
 # vim-awesome-list-mgr-t7rw
 title: Lint into quickfix
-status: todo
+status: in-progress
 type: epic
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z

@@ -1,0 +1,2 @@
+- [x] lint Markdown entries, descriptions, order, duplicate URLs, heading levels and contents.
+- [x] Verify with tests and nix flake check
