@@ -37,7 +37,7 @@ function M.run(key, node)
       end
     end
   end
-  if not section or (key ~= "a" and not entry) then
+  if not section or (key ~= "a" and key ~= "s" and not entry) then
     return util.notify("Select a section or entry")
   end
   local function apply(transform, ...)
@@ -60,7 +60,23 @@ function M.run(key, node)
     vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
     vim.api.nvim_win_set_cursor(0, { math.min(pos, #lines), 0 })
   end
-  if key == "d" then
+  if key == "s" then
+    apply(edit.sort, section)
+  elseif key == "m" then
+    local targets = vim.tbl_filter(function(s)
+      return s ~= section
+    end, list.sections)
+    vim.ui.select(targets, {
+      prompt = "Move to section",
+      format_item = function(s)
+        return s.title
+      end,
+    }, function(target)
+      if target then
+        apply(edit.move, entry, target)
+      end
+    end)
+  elseif key == "d" then
     vim.ui.select({ "No", "Yes" }, { prompt = "Delete " .. entry.name .. "?" }, function(answer)
       if answer == "Yes" then
         apply(edit.delete, entry)

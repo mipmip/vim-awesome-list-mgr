@@ -17,4 +17,15 @@ T["preserves style and inserts alphabetically"] = function()
   e.url = "https://b"
   eq(edit.format(e), nil)
 end
+T["sort and move keep nested bullets"] = function()
+  local lines = { "## Test", "- [z](z)", "  - [child](c)", "- [A](a)", "## Other" }
+  local function parse()
+    return require("awesome.core.parser").parse(table.concat(lines, "\n")).sections
+  end
+  edit.sort(lines, parse()[1])
+  eq(lines[2], "- [A](a)")
+  eq(lines[4], "  - [child](c)")
+  edit.move(lines, parse()[1].entries[2], parse()[2])
+  eq(lines, { "## Test", "- [A](a)", "## Other", "- [z](z)", "  - [child](c)" })
+end
 return T

@@ -1,0 +1,2 @@
+- [x] move entries to another section and sort sections case-insensitively.
+- [x] Verify with tests and nix flake check

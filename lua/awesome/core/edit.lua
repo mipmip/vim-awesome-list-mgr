@@ -55,4 +55,68 @@ function M.delete(lines, old)
   return old.line
 end
 
+local function last_child(lines, n)
+  local indent = #lines[n]:match("^%s*")
+  while
+    lines[n + 1]
+    and lines[n + 1]:match("^%s+[-*]%s")
+    and #lines[n + 1]:match("^%s*") > indent
+  do
+    n = n + 1
+  end
+  return n
+end
+
+function M.move(lines, entry, target)
+  local first = entry.line
+  local last = last_child(lines, first)
+  local pos = target.line + 1
+  for _, e in ipairs(target.entries) do
+    if lines[e.line]:match("^[-*]") and entry.name:lower() < e.name:lower() then
+      pos = e.line
+      break
+    end
+    pos = last_child(lines, e.line) + 1
+  end
+  local block = {}
+  local indent = #lines[first]:match("^%s*")
+  for i = first, last do
+    table.insert(block, table.remove(lines, first):sub(indent + 1))
+  end
+  if pos > last then
+    pos = pos - #block
+  end
+  for i, line in ipairs(block) do
+    table.insert(lines, pos + i - 1, line)
+  end
+  return pos
+end
+
+function M.sort(lines, section)
+  local blocks, slots = {}, {}
+  for _, e in ipairs(section.entries) do
+    if lines[e.line]:match("^[-*]") then
+      local last = last_child(lines, e.line)
+      table.insert(slots, { first = e.line, last = last })
+      table.insert(
+        blocks,
+        { name = e.name:lower(), line = e.line, text = vim.list_slice(lines, e.line, last) }
+      )
+    end
+  end
+  table.sort(blocks, function(a, b)
+    return a.name < b.name or (a.name == b.name and a.line < b.line)
+  end)
+  for i = #slots, 1, -1 do
+    local slot = slots[i]
+    for _ = slot.first, slot.last do
+      table.remove(lines, slot.first)
+    end
+    for j, line in ipairs(blocks[i].text) do
+      table.insert(lines, slot.first + j - 1, line)
+    end
+  end
+  return section.line
+end
+
 return M

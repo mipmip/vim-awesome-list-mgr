@@ -180,12 +180,12 @@ local function setup_keymaps(buf)
   map("n", "/", function()
     require("awesome.picker").open()
   end, { buffer = buf, desc = "awesome: search" })
-  for _, key in ipairs({ "a", "e", "d" }) do
+  for _, key in ipairs({ "a", "e", "d", "m", "s" }) do
     map("n", key, function()
       require("awesome.form").run(key, current_line())
     end, { buffer = buf })
   end
-  for _, key in ipairs({ "m", "s", "L", "K", "c", "p" }) do
+  for _, key in ipairs({ "L", "K", "c", "p" }) do
     map("n", key, function()
       not_available(key)
     end, { buffer = buf })
