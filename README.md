@@ -32,7 +32,15 @@ With lazy.nvim:
 ```
 
 With nix, add the flake output `packages.<system>.default` of this repo to
-your plugin list.
+your plugin list. For Home Manager with a flake input named `awesome`:
+
+```nix
+programs.neovim.plugins = [
+  inputs.awesome.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+```
+
+Pin the input to `github:mipmip/vim-awesome-list-mgr/v0.1.0-alpha`.
 
 ## Setup
 
@@ -57,9 +65,9 @@ Run `:checkhealth awesome` to verify the environment.
 | Command              | Action                                  |
 |----------------------|-----------------------------------------|
 | `:Awesome`           | toggle the side panel                   |
-| `:Awesome panel`     | open the side panel                     |
+| `:Awesome panel`     | toggle the side panel                   |
 | `:Awesome search`    | fuzzy search over all lists and entries |
-| `:Awesome switch`    | switch to a list in its own tab         |
+| `:Awesome switch ID` | switch to a list in its own tab         |
 | `:Awesome refresh`   | rebuild the index                       |
 | `:Awesome lint`      | lint the current list into quickfix     |
 | `:Awesome links`     | check links of the current list         |
@@ -74,7 +82,64 @@ See `:help awesome.txt` for the full reference and panel keymaps.
 The registry is a git repo (default `gh:mipmip/awesome-registry`) with a
 `registry.yaml` listing your lists and optional discovery rules. The
 plugin clones it like any list and refreshes a local index cache. See
-[BRIEFING.md](./BRIEFING.md) for the format.
+[the example registry](examples/awesome-registry/) for the format.
+
+Create a repository called `awesome-registry`, copy the example
+`registry.yaml` to its root, replace the owner and lists, then commit and
+push. Use `discovery: []` for an explicit list without API lookups.
+Set `registry` in setup to `gh:YOUR-OWNER/awesome-registry`.
+
+A minimal hip config for SSH in `~/.config/hip/config.yaml` is:
+
+```yaml
+base_dir: "~"
+clone_vcs: git
+providers:
+  - short: gh
+    type: github
+    web_url: https://github.com
+    clone_protocol: ssh
+```
+
+Load your SSH key into the agent before starting Neovim. Check access
+with `git ls-remote git@github.com:YOUR-OWNER/awesome-registry.git HEAD`.
+Run `:Awesome refresh` and open `:Awesome`.
+
+## Panel and search
+
+A panel with Tools expanded looks like this:
+
+```text
+Awesome Nix  *
+  Tools  (2)
+    alejandra - Format Nix files.
+    nixfmt - Format Nix expressions.
+  Libraries  (1)
+```
+
+Search for `nixfmt` with `:Awesome search nixfmt`:
+
+```text
+nixfmt
+Awesome Nix / Tools / nixfmt
+```
+
+Press Ctrl-n or Ctrl-p to move between results, Enter to jump and Esc to close.
+
+| Panel keys     | Action                                             |
+|----------------|----------------------------------------------------|
+| Enter, o, /    | Jump, expand or collapse, search                   |
+| a, e, d        | Add, edit or confirm deletion                      |
+| m, s           | Move an entry or sort the section                  |
+| L, K           | Lint or check links in quickfix                    |
+| c, p           | Commit the working copy or push                    |
+| R, ?, q        | Refresh, show help or close                        |
+
+A question mark marks a missing clone, a star marks uncommitted repository
+changes on disk and a plus marks local commits ahead of the remote.
+Save README edits with `:write` before the next panel edit. Use `u` to undo.
+Review all changes before committing. Git includes tracked changes across
+the repository. jj commits the working copy.
 
 ## Development
 

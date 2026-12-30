@@ -1,0 +1,2 @@
+- [x] document the 0.1.0-alpha installation, registry, commands, editing and release bookmark.
+- [x] Verify with tests and nix flake check

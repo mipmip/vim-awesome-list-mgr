@@ -27,3 +27,11 @@ exclude:                   # remove explicit or discovered repos
 
 Explicit entries win over discovered ones for the same repo. Unknown
 keys are errors.
+
+## Use this template
+
+Copy registry.yaml to the root of your registry repository. Replace mipmip
+with your owner and keep the registry itself in exclude so discovery
+skips it. Match provider names to hip short codes. Set discovery to []
+to use only explicit repositories. Commit and push, then configure the
+plugin with your registry ID and run :Awesome refresh.

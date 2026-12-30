@@ -49,6 +49,16 @@ function M.validate(t, known_shorts)
     if entry.name ~= nil and type(entry.name) ~= "string" then
       util.error('registry: "lists[' .. i .. '].name" must be a string')
     end
+    if
+      type(entry.readme) == "string"
+      and (
+        entry.readme == ""
+        or entry.readme:match("^/")
+        or ("/" .. entry.readme .. "/"):find("/../", 1, true)
+      )
+    then
+      util.error("registry: readme must stay inside the clone")
+    end
     if entry.readme ~= nil and type(entry.readme) ~= "string" then
       util.error('registry: "lists[' .. i .. '].readme" must be a string')
     end

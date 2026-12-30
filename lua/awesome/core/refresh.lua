@@ -13,20 +13,22 @@ function M.refresh(awesome, cb)
     end
     return
   end
-  refreshing = true
+
   util.notify("refreshing index...")
   local reg = awesome.registry()
   local disc = awesome.discover()
+  refreshing = true
   local lists = disc.lists
   local cfg = awesome.config
   local hip_cfg = awesome.hip()
   local resolved = {}
-  local names = {}
+  local names, readmes = {}, {}
   for _, entry in ipairs(lists) do
     local ok, r = pcall(awesome.resolve, entry.repo)
     if ok then
       table.insert(resolved, r)
       names[entry.repo] = entry.name
+      readmes[entry.repo] = entry.readme
     else
       util.notify("skipping " .. entry.repo .. ": " .. tostring(r), vim.log.levels.WARN)
     end
@@ -40,7 +42,7 @@ function M.refresh(awesome, cb)
     end
     local idx = index.load() or { lists = {} }
     for _, r in ipairs(resolved) do
-      index.reindex_list(idx, r, names[r.id], nil)
+      index.reindex_list(idx, r, names[r.id], readmes[r.id])
     end
     index.save(idx)
     refreshing = false
@@ -112,7 +114,7 @@ function M.start_timer(awesome)
   local timer = vim.loop.new_timer()
   M._timer = timer
   timer:start(
-    0,
+    3600 * 1000,
     3600 * 1000,
     vim.schedule_wrap(function()
       pcall(M.refresh_if_stale, awesome)

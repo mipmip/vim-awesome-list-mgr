@@ -90,4 +90,12 @@ T["example registry validates"] = function()
   MiniTest.expect.equality(t.version, 1)
 end
 
+T["README cannot leave the clone"] = function()
+  local ok = pcall(
+    require("awesome.core.registry").validate,
+    { version = 1, lists = { { repo = "gh:a/b", readme = "../outside.md" } } },
+    { gh = true }
+  )
+  MiniTest.expect.equality(ok, false)
+end
 return T

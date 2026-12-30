@@ -26,9 +26,14 @@ function M.switch(id, line)
   end
   if not vcs.is_cloned(resolved.path) then
     util.notify("cloning " .. id .. "...")
-    local res = vcs.clone(resolved)
-    if res.code ~= 0 then
-      util.error("clone failed for " .. id)
+    vcs.clone(resolved)
+    local index = require("awesome.core.index")
+    local idx = index.load()
+    local list = idx and index.find_list(idx, id)
+    if list then
+      index.reindex_list(idx, resolved, list.title, list.readme)
+      index.save(idx)
+      vim.api.nvim_exec_autocmds("User", { pattern = "AwesomeIndexUpdated" })
     end
   end
   for _, tab in ipairs(vim.api.nvim_list_tabpages()) do

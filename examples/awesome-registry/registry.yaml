@@ -12,4 +12,5 @@ discovery:
     name_glob: "awesome-*"
 
 exclude:
+  - gh:mipmip/awesome-registry
   - gh:mipmip/awesome-old

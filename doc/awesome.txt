@@ -81,6 +81,28 @@ R      refresh the index
 q      close the panel
 
 ==============================================================================
+SEARCH AND SWITCH                                            *awesome-search*
+
+Use :Awesome search nixfmt to filter by the list, section or entry text.
+CTRL-N and CTRL-P change the selection. Enter opens the result in its list
+tab. Esc closes search. Complete the list ID after :Awesome switch with Tab.
+The plugin clones a missing list on demand even with auto_clone disabled.
+
+==============================================================================
+EDITING AND CHECKS                                             *awesome-edit*
+
+Select a section to add an entry. Select an entry to edit, move or delete
+it. Save with :write to refresh that list in the index. Use u to undo.
+A star means dirty, + means ahead, ? means missing and no marker means clean.
+Review changes before committing. Git commits all tracked changes with -am.
+jj commits the working copy and pushes the default bookmark at @-.
+
+Lint rule IDs for lint.disable are format, capital, period, duplicate,
+order, heading and toc. Lint and link checks read the current buffer when
+loaded. Link checks send HTTP requests to entry URLs and cache the results
+for this session. Use :cnext and :cprev to visit quickfix results.
+
+==============================================================================
 HEALTH                                                        *awesome-health*
 
 `:checkhealth awesome` reports the Neovim version, whether git, jj and

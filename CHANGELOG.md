@@ -5,7 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0-alpha] - 2026-12-30
+
 ### Added
+- Honor custom README paths on refresh and index newly cloned lists on switch.
 
 - Inspect status, commit tracked changes and push Git or jj lists. Background Git commands disable authentication prompts.
 - Run configurable Markdown checks with L or `:Awesome lint`.
