@@ -1,10 +1,10 @@
 ---
 # vim-awesome-list-mgr-syac
 title: 02 Registry and hip integration
-status: todo
+status: completed
 type: milestone
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T17:06:00Z
 blocked_by:
     - vim-awesome-list-mgr-i56v
 ---
