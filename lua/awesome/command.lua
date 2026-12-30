@@ -53,7 +53,11 @@ function M.setup_user_command()
     M.run(opts.args)
   end, {
     nargs = "*",
-    complete = function(arg_lead)
+    complete = function(arg_lead, cmd_line)
+      local sub = cmd_line:match("^%s*Awesome%s+(%S+)")
+      if sub and M.subcommands[sub] and M.subcommands[sub].complete then
+        return M.subcommands[sub].complete(arg_lead)
+      end
       return M.complete(arg_lead)
     end,
     desc = "awesome.nvim: manage awesome lists",

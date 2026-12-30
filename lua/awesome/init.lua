@@ -70,6 +70,10 @@ function M.refresh_if_stale()
   return refresh.refresh_if_stale(M)
 end
 
+function M.switch(id, line)
+  require("awesome.switch").switch(id, line)
+end
+
 function M.reload()
   M._hip = nil
   M._registry = nil
@@ -93,6 +97,22 @@ function M.init()
   command.register("search", {
     run = function(args)
       require("awesome.picker").open(args and args:match("^%s*(.*)$") or "")
+    end,
+  })
+  command.register("switch", {
+    run = function(args)
+      local id = args and args:match("^(%S+)")
+      M.switch(id)
+    end,
+    complete = function(arg_lead)
+      local out = {}
+      local idx = index.load()
+      for _, l in ipairs((idx and idx.lists) or {}) do
+        if l.id:sub(1, #arg_lead) == arg_lead then
+          table.insert(out, l.id)
+        end
+      end
+      return out
     end,
   })
   command.register("refresh", {

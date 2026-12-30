@@ -165,16 +165,7 @@ local function on_enter()
     return
   end
   M._cursor_id = node.id
-  if node.kind == "list" then
-    local switch = require("awesome").switch
-    if switch then
-      switch(node.list_id)
-    else
-      not_available("switch")
-    end
-  else
-    not_available("jump")
-  end
+  require("awesome").switch(node.list_id, node.line)
 end
 
 local function setup_keymaps(buf)
@@ -242,7 +233,7 @@ function M.follow_active_list()
   if not M.is_open() then
     return
   end
-  local cwd = vim.t.cwd or vim.fn.getcwd()
+  local cwd = vim.fn.getcwd(-1, 0)
   local idx = index.load()
   if not idx then
     return

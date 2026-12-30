@@ -9,6 +9,7 @@ if [[ "${1:-}" == "--coverage" ]]; then
   rm -f luacov.stats.out luacov.report.out
 fi
 
+export GIT_ALLOW_PROTOCOL=file GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=false SSH_ASKPASS_REQUIRE=never
 shopt -s nullglob
 files=(tests/unit/test_*.lua tests/e2e/test_*.lua)
 if ((${#files[@]} == 0)); then
@@ -17,7 +18,7 @@ if ((${#files[@]} == 0)); then
 fi
 
 nvim --headless --noplugin -u tests/minimal_init.lua \
-  -c "lua MiniTest.run({ execute = { reporter = MiniTest.gen_reporter.stdout({ group_depth = 2 }) } })"
+  -c "lua local ok, err = pcall(MiniTest.run, { execute = { reporter = MiniTest.gen_reporter.stdout({ group_depth = 2 }) } }) if not ok then print(err) vim.cmd('cquit 1') end"
 
 if [[ "${AWESOME_COVERAGE:-}" == "1" ]]; then
   sed -i "s#:$PWD/#:#" luacov.stats.out

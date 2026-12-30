@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Open a list in its own tab with `:Awesome switch <id>` or press Enter in the panel or search results. Missing lists are cloned on demand.
 - Pure Lua plugin skeleton: `require("awesome").setup()`, the `:Awesome`
   command with subcommand dispatch and completion, `:checkhealth awesome`,
   a Neovim 0.10 version guard, README and vimdoc. The old Vimscript

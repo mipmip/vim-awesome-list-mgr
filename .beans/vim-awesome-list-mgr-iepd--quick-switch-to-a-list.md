@@ -1,10 +1,10 @@
 ---
 # vim-awesome-list-mgr-iepd
 title: Quick switch to a list
-status: todo
+status: in-progress
 type: epic
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T19:05:00Z
 parent: vim-awesome-list-mgr-1p2v
 blocked_by:
     - vim-awesome-list-mgr-3q6f
