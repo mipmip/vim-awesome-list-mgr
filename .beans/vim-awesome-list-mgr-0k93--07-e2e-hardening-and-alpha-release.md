@@ -1,7 +1,8 @@
 ---
 # vim-awesome-list-mgr-0k93
 title: 07 E2E hardening and alpha release
-status: todo
+status: completed
+openspec-link: openspec/changes/archive/2026-12-30-alpha-release/proposal.md
 type: milestone
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z

@@ -1,7 +1,8 @@
 ---
 # vim-awesome-list-mgr-mzay
 title: Docs and 0.1.0-alpha release
-status: in-progress
+status: completed
+openspec-link: openspec/changes/archive/2026-12-30-alpha-release/proposal.md
 type: epic
 created_at: 2026-11-26T23:30:22Z
 updated_at: 2026-11-26T23:30:22Z
