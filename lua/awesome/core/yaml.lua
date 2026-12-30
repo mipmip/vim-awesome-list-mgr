@@ -146,7 +146,7 @@ function M.parse(text)
         else
           table.insert(out, nil)
         end
-      elseif rest:match("^[%w_.-]+:") then
+      elseif rest:match("^[%w_.-]+:%s") or rest:match("^[%w_.-]+:$") then
         local map_indent = indent + 2
         lines[pos] = { indent = map_indent, text = rest, raw = l.raw }
         table.insert(out, parse_map(map_indent))
@@ -165,8 +165,8 @@ function M.parse(text)
       if not l or l.indent ~= indent or l.text:sub(1, 2) == "- " or l.text == "-" then
         break
       end
-      local key, value = l.text:match("^([%w_.-]+):%s*(.-)$")
-      if not key then
+      local key, ws, value = l.text:match("^([%w_.-]+):(%s*)(.-)$")
+      if not key or (ws == "" and value ~= "") then
         error("yaml: expected 'key: value', got: " .. l.text, 0)
       end
       if out[key] ~= nil then

@@ -1,11 +1,13 @@
 local config = require("awesome.core.config")
 local hip = require("awesome.core.hip")
+local registry = require("awesome.core.registry")
 local command = require("awesome.command")
 local util = require("awesome.util")
 
 local M = {
   config = nil,
   _hip = nil,
+  _registry = nil,
 }
 
 function M.hip()
@@ -19,8 +21,32 @@ function M.resolve(ref_str)
   return hip.resolve(M.hip(), ref_str, { clone_url_template = M.config.clone_url_template })
 end
 
+function M.registry()
+  if M._registry == nil then
+    local resolved = hip.resolve(M.hip(), M.config.registry, {
+      clone_url_template = M.config.clone_url_template,
+    })
+    local path = registry.ensure_cloned(resolved)
+    local known = {}
+    for _, p in ipairs(M.hip().providers) do
+      known[p.short] = true
+    end
+    local parsed =
+      registry.validate(registry.load_file(path .. "/" .. M.config.registry_file), known)
+    M._registry = {
+      path = path,
+      refresh_interval = parsed.refresh_interval,
+      lists = registry.merge(parsed.lists, {}, parsed.exclude),
+      discovery = parsed.discovery,
+      exclude = parsed.exclude,
+    }
+  end
+  return M._registry
+end
+
 function M.reload()
   M._hip = nil
+  M._registry = nil
 end
 
 function M.setup(opts)

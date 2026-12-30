@@ -1,0 +1,15 @@
+version: 1
+refresh_interval: 24h
+
+lists:
+  - repo: gh:mipmip/awesome-nix
+    name: Awesome Nix
+
+discovery:
+  - provider: gh
+    owner: mipmip
+    topics: [awesome-list]
+    name_glob: "awesome-*"
+
+exclude:
+  - gh:mipmip/awesome-old

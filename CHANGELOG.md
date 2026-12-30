@@ -18,3 +18,7 @@ All notable changes to this project are documented here. The format follows
   clone path, clone URL and VCS (git or jj) exactly like hip's
   `internal/clonepath`, including per-provider `clone_pattern_tpl` and
   `vcs_rules`. A minimal YAML reader lives in `lua/awesome/core/yaml.lua`.
+- The central registry repo (default `gh:mipmip/awesome-registry`) is
+  cloned and pulled at its hip path and its `registry.yaml` validated
+  (lists, discovery, exclude). `require("awesome").registry()` returns
+  the merged list. Template in `examples/awesome-registry/`.

@@ -1,10 +1,11 @@
 ---
 # vim-awesome-list-mgr-4jex
 title: Registry repo and schema
-status: todo
+status: in-progress
 type: epic
+priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T13:56:20Z
 parent: vim-awesome-list-mgr-syac
 blocked_by:
     - vim-awesome-list-mgr-w1at

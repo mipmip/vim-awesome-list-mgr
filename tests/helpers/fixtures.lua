@@ -125,7 +125,8 @@ function M.make_list_remote(env, name, files)
   git("add -A", work)
   git("commit -m init", work)
   local bare = env.remotes .. "/" .. name .. ".git"
-  sh("git init --bare -q " .. vim.fn.shellescape(bare))
+  sh("git -c init.defaultBranch=main init --bare -q " .. vim.fn.shellescape(bare))
+  sh("git -C " .. vim.fn.shellescape(bare) .. " symbolic-ref HEAD refs/heads/main")
   git("remote add origin " .. vim.fn.shellescape(bare), work)
   git("push -q origin main", work)
   return bare
