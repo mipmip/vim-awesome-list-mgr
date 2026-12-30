@@ -30,3 +30,5 @@ All notable changes to this project are documented here. The format follows
   VCS operations (`lua/awesome/core/vcs.lua`): clone (git or colocated jj),
   pull only when clean, status (not_cloned/clean/dirty/ahead), commit and
   push, each sync or async via callback.
+- Internal: awesome README parser (`lua/awesome/core/parser.lua`) producing
+  sections and entries with 1-based line numbers.
