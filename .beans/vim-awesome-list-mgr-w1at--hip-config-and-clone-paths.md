@@ -1,10 +1,11 @@
 ---
 # vim-awesome-list-mgr-w1at
 title: hip config and clone paths
-status: todo
+status: in-progress
 type: epic
+priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-11-26T23:30:22Z
+updated_at: 2026-12-30T13:50:41Z
 parent: vim-awesome-list-mgr-syac
 ---
 

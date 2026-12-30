@@ -14,3 +14,7 @@ All notable changes to this project are documented here. The format follows
 - Internal: reusable test fixtures (fake HOME, hip config, bare git repos,
   registry repo, child nvim starter, local http server) under
   `tests/helpers/`.
+- The plugin reads hip's `config.yaml` itself and resolves each list's
+  clone path, clone URL and VCS (git or jj) exactly like hip's
+  `internal/clonepath`, including per-provider `clone_pattern_tpl` and
+  `vcs_rules`. A minimal YAML reader lives in `lua/awesome/core/yaml.lua`.
