@@ -1,12 +1,13 @@
 ---
 # vim-awesome-list-mgr-w1at
 title: hip config and clone paths
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-12-30T13:50:41Z
+updated_at: 2026-12-30T16:10:00Z
 parent: vim-awesome-list-mgr-syac
+openspec-link: openspec/changes/archive/2026-12-30-hip-clone-paths
 ---
 
 ## Goal
