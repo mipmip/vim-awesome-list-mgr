@@ -1,12 +1,13 @@
 ---
 # vim-awesome-list-mgr-hsx3
 title: Index cache and periodic refresh
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-26T23:30:22Z
-updated_at: 2026-12-30T14:14:23Z
+updated_at: 2026-12-30T18:00:00Z
 parent: vim-awesome-list-mgr-45lw
+openspec-link: openspec/changes/archive/2026-12-30-index-refresh
 blocked_by:
     - vim-awesome-list-mgr-5llk
     - vim-awesome-list-mgr-tx9d
